@@ -41,10 +41,10 @@ const social: Social = [
 
 const home: Home = {
   path: "/",
-  image: "/images/og/home.jpg",
+  image: "/api/og/generate?title=Data%20%C2%B7%20Product%20%C2%B7%20AI",
   label: "Home",
-  title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
+  title: `${person.name} | Data, Product & AI`,
+  description: "Turning complex data and user needs into meaningful insights, thoughtful solutions and technology that empowers better decisions.",
   headline: <>Building bridges between design and code</>,
   featured: {
     display: true,
@@ -74,10 +74,10 @@ const home: Home = {
 };
 
 const about: About = {
-  path: "/about",
+  path: "/",
   label: "About",
-  title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  title: `${person.name} | Data, Product & AI`,
+  description: "Turning complex data and user needs into meaningful insights, thoughtful solutions and technology that empowers better decisions.",
   tableOfContent: {
     display: true,
     subItems: false,

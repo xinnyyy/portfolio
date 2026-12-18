@@ -4,23 +4,15 @@ import { baseURL, person } from "@/resources";
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
-  let url = new URL(request.url);
-  let title = url.searchParams.get("title") || "Portfolio";
+  const url = new URL(request.url);
+  const section = url.searchParams.get("title") || "Data · Product · AI";
+  const avatarResponse = await fetch(new URL(person.avatar, baseURL));
 
-  async function loadGoogleFont(font: string) {
-    const url = `https://fonts.googleapis.com/css2?family=${font}`;
-    const css = await (await fetch(url)).text();
-    const resource = css.match(/src: url\((.+)\) format\('(opentype|truetype)'\)/);
-
-    if (resource) {
-      const response = await fetch(resource[1]);
-      if (response.status == 200) {
-        return await response.arrayBuffer();
-      }
-    }
-
-    throw new Error("failed to load font data");
+  if (!avatarResponse.ok) {
+    throw new Error(`Unable to load portfolio avatar (${avatarResponse.status})`);
   }
+
+  const avatar = `data:image/png;base64,${Buffer.from(await avatarResponse.arrayBuffer()).toString("base64")}`;
 
   return new ImageResponse(
     <div
@@ -28,91 +20,148 @@ export async function GET(request: Request) {
         display: "flex",
         width: "100%",
         height: "100%",
-        padding: "6rem",
-        background: "#151515",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 30,
+        background: "linear-gradient(135deg, #f7f4ff 0%, #fff7fa 54%, #eef6ff 100%)",
+        fontFamily: "Arial, sans-serif",
       }}
     >
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          gap: "4rem",
-          fontStyle: "normal",
-          color: "white",
+          width: "100%",
+          height: "100%",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 28,
+          padding: "34px 38px 34px 54px",
+          overflow: "hidden",
+          border: "1px solid #e8e9f0",
+          borderRadius: 30,
+          background: "#ffffff",
+          boxShadow: "0 24px 70px rgba(48, 57, 91, 0.12)",
         }}
       >
-        <span
-          style={{
-            padding: "1rem",
-            fontSize: "6rem",
-            lineHeight: "8rem",
-            letterSpacing: "-0.05em",
-            whiteSpace: "wrap",
-            textWrap: "balance",
-            overflow: "hidden",
-          }}
-        >
-          {title}
-        </span>
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            gap: "5rem",
+            flex: 1,
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "flex-start",
+            minWidth: 0,
+            paddingRight: 8,
           }}
         >
-          <img
-            src={baseURL + person.avatar}
-            style={{
-              width: "12rem",
-              height: "12rem",
-              objectFit: "cover",
-              borderRadius: "100%",
-            }}
-          />
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
-              gap: "0.75rem",
+              alignItems: "center",
+              padding: "10px 17px",
+              border: "1px solid #e4defb",
+              borderRadius: 999,
+              background: "#f5f1ff",
+              color: "#5947a5",
+              fontSize: 17,
+              fontWeight: 700,
+              letterSpacing: 1.2,
+              textTransform: "uppercase",
             }}
           >
-            <span
-              style={{
-                fontSize: "4.5rem",
-                lineHeight: "4.5rem",
-                whiteSpace: "pre-wrap",
-                textWrap: "balance",
-              }}
-            >
-              {person.name}
-            </span>
-            <span
-              style={{
-                fontSize: "2.5rem",
-                lineHeight: "2.5rem",
-                whiteSpace: "pre-wrap",
-                textWrap: "balance",
-                opacity: "0.6",
-              }}
-            >
-              {person.role}
-            </span>
+            {section}
           </div>
+          <div
+            style={{
+              display: "flex",
+              marginTop: 28,
+              color: "#151a2d",
+              fontSize: 68,
+              fontWeight: 700,
+              letterSpacing: -3,
+              lineHeight: 1.05,
+            }}
+          >
+            {person.name}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              marginTop: 12,
+              color: "#5f6d8a",
+              fontSize: 30,
+              fontWeight: 600,
+            }}
+          >
+            Data · Product · AI
+          </div>
+          <div
+            style={{
+              display: "flex",
+              maxWidth: 590,
+              marginTop: 22,
+              color: "#566176",
+              fontSize: 22,
+              lineHeight: 1.45,
+            }}
+          >
+            Turning complex data and user needs into thoughtful solutions and better decisions.
+          </div>
+          <div style={{ display: "flex", gap: 10, marginTop: 30 }}>
+            {["Analytics", "Product thinking", "Applied AI"].map((skill) => (
+              <div
+                key={skill}
+                style={{
+                  display: "flex",
+                  padding: "9px 14px",
+                  border: "1px solid #e8eaf1",
+                  borderRadius: 999,
+                  background: "#fbfcff",
+                  color: "#45516a",
+                  fontSize: 15,
+                  fontWeight: 600,
+                }}
+              >
+                {skill}
+              </div>
+            ))}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              marginTop: 34,
+              color: "#8791a4",
+              fontSize: 16,
+              fontWeight: 600,
+              letterSpacing: 0.5,
+            }}
+          >
+            PORTFOLIO · SINGAPORE
+          </div>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            width: 390,
+            height: 500,
+            flexShrink: 0,
+            overflow: "hidden",
+            border: "8px solid #f1edff",
+            borderRadius: 26,
+            background: "#eef1f7",
+          }}
+        >
+          <img
+            src={avatar}
+            alt={person.name}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
+          />
         </div>
       </div>
     </div>,
     {
-      width: 1280,
-      height: 720,
-      fonts: [
-        {
-          name: "Geist",
-          data: await loadGoogleFont("Geist:wght@400"),
-          style: "normal",
-        },
-      ],
+      width: 1200,
+      height: 630,
     },
   );
 }
