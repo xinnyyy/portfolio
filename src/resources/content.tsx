@@ -97,15 +97,10 @@ const about: About = {
     description: (
       <>
         <p className="mb-6">
-          Hello! I'm Xin Yi, an aspiring Data Analyst. My passion lies in bridging analytics with empathy,
-          designing dashboards and systems that not only inform but also inspire people to act confidently
-          on insights.
+          Hello! I'm Xin Yi, an aspiring professional at the intersection of Data, Product and AI. I enjoy turning complex data and user needs into meaningful insights, thoughtful solutions and technology that empower people to make better decisions.
         </p>
         <p>
-          Beyond data, I find joy in sharing what I learn. As an educator, I believe that teaching is one of
-          the purest ways to deepen understanding, whether it’s simplifying complex analytics for beginners or
-          guiding students to see how technology can empower creativity. To me, the intersection of learning
-          and data isn’t just a career path—it’s how I make sense of the world!
+          Beyond technology, I find joy in sharing what I learn. As an educator, I believe teaching is one of the best ways to deepen understanding, whether it's simplifying complex analytical concepts for beginners or helping students discover how technology can inspire creativity. To me, learning, problem-solving and making technology more accessible are what drive me!
         </p>
       </>
     ),
@@ -137,22 +132,117 @@ const about: About = {
     title: "Work Experience",
     experiences: [
       {
+        company: "Tencent",
+        timeframe: "Experience",
+        role: "Product & Data Analyst",
+        logo: "/images/experience/tencent-logo.png",
+        logoSize: "large",
+        accent: "#0052d9",
+        achievements: [
+          <>
+            Led user research with 35 users across Product and Operation Teams to identify 5 key pain points and define requirements for a data platform.
+          </>,
+          <>
+            Adapted user needs into actionable recommendations for the algorithm team, supporting development of ODC Data platform features and workflows across multiple product iterations.
+          </>,
+          <>
+            Assessed data completeness and AI-agent responses against quality metrics, helping decrease hallucinated or irrelevant outputs by 30% and increase response accuracy to 95%.
+          </>,
+          <>
+            Researched and improved data completeness and quality, analysing AI-agent outputs against predefined metrics to improve relevance, reliability and reduce hallucinations.
+          </>,
+        ],
+        images: [
+          {
+            src: "/images/experience/tencent-team.png",
+            alt: "Tencent Singapore team dinner and dance 2026",
+            width: 16,
+            height: 9,
+          },
+        ],
+      },
+      {
+        company: "TikTok (ByteDance)",
+        timeframe: "Experience",
+        role: "AI Data Operations Intern",
+        logo: "/images/experience/tiktok-live-logo.png",
+        logoSize: "large",
+        accent: "#fe2c55",
+        achievements: [
+          <>
+            Developed operational dashboards to monitor global content moderation performance, surfacing trends and moderator-level anomalies.
+          </>,
+          <>
+            Applied statistical deviation analysis and data validation logic to detect metric manipulation and improve data accuracy.
+          </>,
+          <>
+            Built and deployed a full-stack case management tool (FastAPI, React) with BM25 search and automated workflows, supporting 245+ curated entries.
+          </>,
+          <>
+            Enhanced dashboard usability and reliability through stakeholder-driven improvements, dynamic filtering and pipeline validation.
+          </>,
+        ],
+        images: [
+          {
+            src: "/images/experience/bytedance-office.png",
+            alt: "ByteDance office team photo",
+            width: 9,
+            height: 12,
+          },
+        ],
+      },
+      {
+        company: "Rakuten",
+        timeframe: "Experience",
+        role: "Data Analytics Intern",
+        logo: "/images/experience/rakuten-logo.png",
+        logoSize: "large",
+        accent: "#f5a623",
+        achievements: [
+          <>
+            Analysed large-scale user behaviour and purchase patterns to identify drivers of engagement, retention and customer satisfaction.
+          </>,
+          <>
+            Built SQL/Python datasets and evaluated A/B experiments to measure feature performance and conversion improvements.
+          </>,
+          <>
+            Collaborated with AI teams to evaluate recommendation algorithms and identify optimisation opportunities from user interaction data.
+          </>,
+          <>
+            Developed dashboards and automated analytics workflows using Airflow to support data-driven product decisions.
+          </>,
+        ],
+        images: [
+          {
+            src: "/images/experience/rakuten-team.png",
+            alt: "Rakuten team photo",
+            width: 9,
+            height: 12,
+          },
+        ],
+      },
+      {
         company: "WPP Media",
         timeframe: "2025 - Present",
         role: "Data Analytics Intern",
         achievements: [
           <>
-            Built interactive dashboards using PowerBI to conduct competitive market analysis, providing insights for media strategy decisions.
+            Built Power BI dashboards that transformed raw market and competitor data into strategic insights used by media planners to optimise multi-market campaign decisions.
           </>,
           <>
-            Cleaned and transformed raw datasets in Excel and automated recurring processes using Python scripts, improving efficiency and accuracy.
+            Cleaned, merged and validated large datasets using Excel (PowerQuery) and Python (pandas), automating recurring tasks and significantly reducing processing time.
+          </>,
+          <>
+            Developed a Streamlit application that standardised campaign naming conventions, improving data consistency across teams and reducing downstream QC issues.
+          </>,
+          <>
+            Explored Google Cloud Platform (BigQuery, Cloud Storage) to support scalable data handling, gaining hands-on experience with cloud-native analytics workflows.
           </>,
         ],
         images: [
-          // optional: leave the array empty if you don't want to display images
           {
-            src: "/images/projects/project-01/wpp.jpg",
-            alt: "Once UI Project",
+            src: "/images/experience/wpp-media.png",
+            alt: "WPP Media brand artwork",
             width: 16,
             height: 9,
           },
@@ -162,6 +252,7 @@ const about: About = {
         company: "LYZA EDUCATION",
         timeframe: "2024 - 2025",
         role: "STEM and Coding Intern",
+        accent: "#1479e8",
         achievements: [
           <>
             Conducted exploratory Data Analysis and Statistical Modeling using R Studio, Tableau and SQL, including statistical analysis, exploratory data analysis, and the creation of insightful visualizations for effective ommunication of findings. This contributed to a 58% increase in sign-ups for Programmes
@@ -171,7 +262,14 @@ const about: About = {
             Artificial Intelligence Concepts for it to act as AI Concierge for use in various industries.
           </>,
         ],
-        images: [],
+        images: [
+          {
+            src: "/images/experience/lyza-education.png",
+            alt: "LYZA Education logo artwork",
+            width: 16,
+            height: 5,
+          },
+        ],
       },
     ],
   },
@@ -194,56 +292,75 @@ const about: About = {
     title: "Technical skills",
     skills: [
       {
-        title: "Programming Languages",
+        title: "Programming & Data Analysis",
         tags: [
-          {
-            name: "Python",
-            icon: "python",
-          },
-          {
-            name: "Google Cloud",
-            icon: "googlecloud",
-          },
-          {
-            name: "Vue.js",
-            icon: "vuejs",
-          },
-          {
-            name: "Streamlit",
-            icon: "streamlit",
-          },
-          {
-            name: "Firebase",
-            icon: "firebase",
-          },
-          {
-            name: "R Studio",
-            icon: "rstudio",
-          },
-          {
-            name: "SQL",
-            icon: "sql",
-          },
+          { name: "Python", icon: "python" },
+          { name: "SQL", icon: "sql" },
+          { name: "R / RStudio", icon: "rstudio" },
+          { name: "Pandas", icon: "python" },
+          { name: "Excel" },
+          { name: "Data cleaning & transformation" },
+          { name: "Exploratory data analysis" },
         ],
       },
       {
-        title: "Dashboard Tools",
+        title: "Analytics & Experimentation",
         tags: [
-          {
-            name: "Looker Studio",
-            icon: "Looker",
-          },
-          {
-            name: "Tableau",
-            icon: "tableau",
-          },
-          {
-            name: "PowerBI",
-            icon: "supabase",
-          },
+          { name: "Statistical analysis" },
+          { name: "A/B testing" },
+          { name: "Experiment evaluation" },
+          { name: "KPI design & monitoring" },
+          { name: "Data quality validation" },
+          { name: "User behaviour analysis" },
+          { name: "AI-agent response evaluation" },
+          { name: "Recommendation analysis" },
         ],
-  
-      },  
+      },
+      {
+        title: "Dashboards & Data Storytelling",
+        tags: [
+          { name: "Power BI" },
+          { name: "Tableau", icon: "tableau" },
+          { name: "Looker Studio", icon: "lookerstudio" },
+          { name: "Dashboard design" },
+          { name: "Data visualization" },
+          { name: "Performance reporting" },
+        ],
+      },
+      {
+        title: "Product & Data Engineering",
+        tags: [
+          { name: "FastAPI", icon: "fastapi" },
+          { name: "React", icon: "react" },
+          { name: "Vue.js", icon: "vuejs" },
+          { name: "Streamlit", icon: "streamlit" },
+          { name: "Apache Airflow", icon: "airflow" },
+          { name: "Firebase", icon: "firebase" },
+          { name: "Google Cloud", icon: "googlecloud" },
+          { name: "BM25 search & information retrieval" },
+          { name: "Workflow automation" },
+        ],
+      },
+    ],
+  },
+  softSkills: {
+    display: true,
+    title: "Soft skills",
+    skills: [
+      "Stakeholder management",
+      "Cross-functional collaboration",
+      "User research & active listening",
+      "Requirements gathering",
+      "Product thinking",
+      "Analytical problem-solving",
+      "Critical thinking",
+      "Clear communication",
+      "Data storytelling",
+      "Attention to detail",
+      "Time management & prioritization",
+      "Adaptability",
+      "Ownership & initiative",
+      "Teaching & mentoring",
     ],
   },
 };

@@ -1,0 +1,253 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.scene {
+    perspective: 1600px;
+    height: 410px;
+    min-width: 0;
+}
+
+.card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    cursor: pointer;
+    outline: none;
+    border-radius: 24px;
+
+    &:focus-visible .face {
+        box-shadow: 0 0 0 3px var(--accent);
+    }
+}
+
+.flipped {
+    transform: rotateY(180deg);
+}
+
+.face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 32px;
+    border-radius: 24px;
+    overflow: hidden;
+    color: #0f172a;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    box-shadow: 0 16px 40px -22px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.front {
+    background: #ffffff;
+    padding: 0;
+}
+
+.frontImageWrap {
+    position: relative;
+    flex: 0 0 58%;
+    min-height: 0;
+    overflow: hidden;
+    background: #eef1f6;
+}
+
+.frontImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.frontImage[src*="bytedance-office"] {
+    object-position: center top;
+}
+
+.imageFallback {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 26%, white), #f8f9fc);
+    color: #ffffff;
+    font-size: clamp(28px, 4vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+}
+
+.frontInfo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+    padding: 14px 20px 16px;
+    background: #ffffff;
+}
+
+.frontInfoHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 64px;
+}
+
+.frontInfo .timeframe {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: #475569;
+    background: color-mix(in srgb, var(--accent) 11%, #ffffff);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.back {
+    transform: rotateY(180deg);
+    background: #ffffff;
+}
+
+.logoTile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: min(42%, 190px);
+    height: 76px;
+    padding: 4px;
+}
+
+.logoTileLarge {
+    width: min(58%, 250px);
+    height: 92px;
+}
+
+.logoTileSmall {
+    width: min(38%, 160px);
+}
+
+.logo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 64px;
+    object-fit: contain;
+}
+
+.logoTileSmall .logo {
+    max-height: 40px;
+}
+
+.frontText {
+    margin-top: 0;
+}
+
+.company {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.role {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #475569;
+}
+
+.hint {
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.backHeader {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.backTitle {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.bullets {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0 4px 0 18px;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #334155;
+
+    li {
+        margin-bottom: 8px;
+    }
+
+    li::marker {
+        color: var(--accent);
+    }
+}
+
+.frontFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.frontFooter .hint {
+    margin-top: 0;
+}
+
+.photos {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    align-items: stretch;
+}
+
+.photoLead {
+    flex: 3;
+    min-width: 0;
+    max-height: 150px;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.photoSecondary {
+    flex: 2;
+    min-width: 0;
+    max-height: 150px;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+@media (max-width: 800px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .scene {
+        height: 400px;
+    }
+}

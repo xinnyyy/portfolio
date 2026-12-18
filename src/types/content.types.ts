@@ -154,6 +154,12 @@ export interface About extends BasePageConfig {
       timeframe: string;
       /** Role or job title */
       role: string;
+      /** Optional company logo path, shown on a white tile */
+      logo?: string;
+      /** Optional logo sizing treatment */
+      logoSize?: "large" | "small";
+      /** Optional accent colour (CSS colour) used for the card highlight */
+      accent?: string;
       /** Achievements at the company */
       achievements: React.ReactNode[];
       /** Images related to the experience */
@@ -182,6 +188,15 @@ export interface About extends BasePageConfig {
       /** Description of studies */
       description: React.ReactNode;
     }>;
+  };
+  /** Soft skills section */
+  softSkills: {
+    /** Whether to display soft skills section */
+    display: boolean;
+    /** Title for the soft skills section */
+    title: string;
+    /** List of soft skills */
+    skills: string[];
   };
   /** Technical skills section */
   technical: {

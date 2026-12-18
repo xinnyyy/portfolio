@@ -32,7 +32,10 @@ import {
   SiVuedotjs,
   SiStreamlit,
   SiRstudioide,
-  SiMysql
+  SiMysql,
+  SiFastapi,
+  SiReact,
+  SiApacheairflow,
 } from "react-icons/si";
 import { FaDiscord, FaGithub, FaLinkedin, FaX, FaThreads, FaXTwitter, FaFacebook, FaPinterest, FaWhatsapp, FaReddit, FaTelegram, } from "react-icons/fa6";
 
@@ -74,7 +77,10 @@ export const iconLibrary: Record<string, IconType> = {
   vuejs: SiVuedotjs,
   streamlit: SiStreamlit,
   rstudio: SiRstudioide,
-  sql: SiMysql
+  sql: SiMysql,
+  fastapi: SiFastapi,
+  react: SiReact,
+  airflow: SiApacheairflow,
 };
 
 export type IconLibrary = typeof iconLibrary;
